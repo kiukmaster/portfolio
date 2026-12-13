@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#030510">
-<meta name="description" content="유서준의 AI와 정보보안 포트폴리오. 교육이력, R&amp;D MetaScope, N2SF Security Engine, 수상 기록과 학술대회 발표, 대회 참가 이력을 소개합니다.">
+<meta name="description" content="Offensive Security와 AI 분야를 공부하는 학생입니다. 유서준의 교육이력, R&amp;D MetaScope, N2SF Security Engine, 수상 기록과 학술대회 이력, 대회 참가 이력을 소개합니다.">
 <title>유서준 포트폴리오 | AI &amp; Security</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' rx='11' fill='%23070b24'/%3E%3Cpath d='M7 34 17 12h6L13 34zm18 0L35 12h6L31 34z' fill='white'/%3E%3Cpath d='m17 32 7-16h6l-7 16z' fill='%239cddff'/%3E%3C/svg%3E">
 <style>
@@ -63,13 +63,10 @@
     background: linear-gradient(#020417ad, transparent 22%, transparent 75%, #020415ed),
                 radial-gradient(ellipse 46% 22% at 86% 0%, #03051897, transparent);
   }
-  header, footer, nav, .track, .symbol, .signature, .stage :is(button, a) { display: flex; align-items: center; }
+  header, footer, nav, .track, .stage :is(button, a) { display: flex; align-items: center; }
   header, footer { justify-content: space-between; position: relative; z-index: 1; }
   .stage :is(a, button) { justify-content: center; min-height: 44px; white-space: nowrap; }
-  .signature { gap: 11px; font: 700 clamp(12px, 1.12vw, 18px)/1 Arial, sans-serif; letter-spacing: .16em; }
-  .symbol { gap: 3px; transform: skew(-24deg); padding-left: 3px; }
-  .symbol i { width: .38em; height: 1.48em; background: var(--ink); }
-  .symbol i:nth-child(2) { height: 1.02em; background: var(--accent); }
+  .signature { font: 700 clamp(12px, 1.12vw, 18px)/1 Arial, sans-serif; letter-spacing: .16em; }
   nav { gap: clamp(17px, 2.4vw, 44px); }
   nav a { position: relative; font-size: clamp(13px, 1.27vw, 18px); font-weight: 600; color: var(--soft); }
   nav a[aria-current], nav a:hover { color: var(--ink); }
@@ -101,6 +98,7 @@
   }
   article[aria-hidden="true"] { opacity: 0; }
   article:first-child { margin-bottom: min(3.4dvh, 26px); }
+  article:first-child p { max-width: min(74vw, 68dvh); }
   .eyebrow, .kicker {
     font: 600 clamp(11px, min(1.6vw, 2.4dvh), 18px)/1.3 var(--mono);
     color: #dcecff;
@@ -265,7 +263,24 @@
   .award-list li { padding: .12em 0; line-height: 1.36; }
   article .paper { font-size: min(5vw, 8dvh, 80px); }
   .paper-title { margin-top: .55em; font-size: clamp(13px, min(1.7vw, 2.55dvh), 21px); }
-  .event { font-weight: 600; color: #fff; }
+  .event {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: .42em .6em;
+    font-weight: 600;
+    color: #fff;
+  }
+  .event .format {
+    font-size: max(.78em, 11px);
+    line-height: 1.45;
+    padding: .1em .65em;
+    border-radius: 99px;
+    border: 1px solid #b5caff82;
+    background: #8077ed33;
+    color: #e4eaff;
+  }
   article .contest-title { font-size: min(6.85vw, 6.25dvh, 68px); line-height: 1.24; }
   .contest-title span { display: block; }
   article .result { font-weight: 500; color: #d0dcef; letter-spacing: .04em; }
@@ -290,7 +305,7 @@
   .records h2 { margin: 6px 0 24px; font-size: 2.2em; color: #fff; }
   .records a { color: var(--accent); text-decoration: underline; text-underline-offset: .18em; }
   .records section, .records dl { display: grid; gap: .4em 1.1em; }
-  .records section { grid-template-columns: 6em 1fr; padding: 1.25em 0; border-top: 1px solid #b1caff30; }
+  .records section { grid-template-columns: 6.5em 1fr; padding: 1.25em 0; border-top: 1px solid #b1caff30; }
   .records h3, .records h4 { font-size: 1em; color: var(--accent); }
   .records h4 { color: #fff; }
   .records p + h4 { margin-top: 1em; }
@@ -312,16 +327,14 @@
     article .paper-title { font-size: clamp(13px, 2.16vw, 19px); }
   }
   @media (max-width: 710px) {
-    .signature { font-size: 12px; min-width: 32px; }
-    nav { gap: clamp(12px, 3vw, 21px); }
-    .signature > span:last-child { display: none; }
+    .signature { display: none; }
+    nav { flex: 1; gap: 0; justify-content: space-between; }
     .track { flex: 1; justify-content: center; }
     .track button { flex: 1 1 0; min-width: 0; max-width: 44px; }
     .track span { margin: 0 .48em; }
   }
   @media (max-width: 560px) {
     .stage:not([hidden]) { --edge: clamp(8px, 2.5dvh, 22px); }
-    nav { flex: 1; gap: 0; justify-content: space-between; margin-left: 3vw; }
     nav a { font-size: clamp(12px, 3.33vw, 15px); }
     nav a::before { content: ""; position: absolute; inset: 0 -.4em; }
     .slides { padding-bottom: 5vw; }
@@ -343,10 +356,6 @@
     .records h3 { margin-bottom: .26em; }
     .records small { display: block; }
   }
-  @media (max-width: 360px) {
-    .signature { display: none; }
-    nav { margin-left: 0; }
-  }
   @media (max-height: 500px) and (orientation: landscape) {
     .stage:not([hidden]) { --edge: 4px; --pad: 3.5vw; }
     .eyebrow { font-size: 10px; }
@@ -366,6 +375,7 @@
     .learning dd + dt { margin-top: .38em; }
     article ul { padding: 0 6px; background: radial-gradient(ellipse, #070414bb 50%, transparent); }
     article li { font-size: clamp(11px, 2.8dvh, 13px); line-height: 1.33; padding: .17em 0; }
+    article .event, article .paper-title { max-width: 68dvh; }
     .paper-title { margin-top: .5em; }
   }
   @media (max-height: 430px) and (orientation: landscape) {
@@ -396,10 +406,7 @@
 <main class="stage" hidden aria-label="유서준 포트폴리오">
   <canvas aria-hidden="true"></canvas>
   <header>
-    <div class="signature">
-      <span class="symbol" aria-hidden="true"><i></i><i></i><i></i></span>
-      <span>PORTFOLIO</span>
-    </div>
+    <div class="signature">PORTFOLIO</div>
     <nav aria-label="포트폴리오 목차">
       <a href="#now" data-scene="0">소개</a>
       <a href="#education" data-scene="1">교육이력</a>
@@ -413,7 +420,7 @@
     <article>
       <div class="eyebrow">AI &amp; SECURITY</div>
       <h1 class="name"><span>유서준</span></h1>
-      <p>연구 과제의 중복을 찾고 외부 AI에 보내는 민감한 정보를 보호하는 도구를 만듭니다.</p>
+      <p>Offensive Security와 AI 분야를 공부하는 학생입니다.</p>
       <a class="blog-link" href="https://kiukmaster.com/" target="_blank" rel="noopener noreferrer"
          aria-label="블로그 가기 (새 탭에서 열림)" title="kiukmaster.com (새 탭에서 열림)">
         블로그 가기
@@ -466,10 +473,9 @@
     </article>
     <article aria-hidden="true">
       <div class="eyebrow">CONFERENCE</div>
-      <h2 class="paper">포스터 세션 발표</h2>
-      <p class="event">한국산업정보학회 추계학술대회</p>
-      <p class="paper-title">시스템 내부를 볼 수 없는 환경에서 여러 AI 에이전트가 협력하는 방식을 다뤘습니다.</p>
-      <p class="detail">〈블랙박스 환경에서의 자율 침투 테스트를 위한 멀티 에이전트 시스템에 관한 연구〉</p>
+      <h2 class="paper">학술대회 이력</h2>
+      <p class="event">한국산업정보학회 추계학술대회 <span class="format">포스터</span></p>
+      <p class="paper-title">〈블랙박스 환경에서의 자율 침투 테스트를 위한 멀티 에이전트 시스템에 관한 연구〉</p>
     </article>
     <article aria-hidden="true">
       <div class="eyebrow">COMPETITION</div>
@@ -485,7 +491,7 @@
       <button type="button" data-scene="2" aria-label="R&amp;D MetaScope"></button>
       <button type="button" data-scene="3" aria-label="N2SF Security Engine"></button>
       <button type="button" data-scene="4" aria-label="수상 기록"></button>
-      <button type="button" data-scene="5" aria-label="학술대회"></button>
+      <button type="button" data-scene="5" aria-label="학술대회 이력"></button>
       <button type="button" data-scene="6" aria-label="대회"></button>
       <span>07</span>
     </div>
@@ -497,7 +503,7 @@
   <section id="now">
     <h3>소개</h3>
     <div>
-      <p>연구 과제의 중복을 찾고 외부 AI에 보내는 민감한 정보를 보호하는 도구를 만듭니다.</p>
+      <p>Offensive Security와 AI 분야를 공부하는 학생입니다.</p>
       <a href="https://kiukmaster.com/" target="_blank" rel="noopener noreferrer">블로그 가기 (kiukmaster.com)</a>
     </div>
   </section>
@@ -531,11 +537,9 @@
     </dl>
   </section>
   <section id="paper">
-    <h3>학술대회</h3>
+    <h3>학술대회 이력</h3>
     <div>
-      <h4>한국산업정보학회 추계학술대회</h4>
-      <p>포스터 세션 발표</p>
-      <p>시스템 내부를 볼 수 없는 환경에서 여러 AI 에이전트가 협력하는 방식을 다뤘습니다.</p>
+      <h4>한국산업정보학회 추계학술대회 <small>포스터</small></h4>
       <p>〈블랙박스 환경에서의 자율 침투 테스트를 위한 멀티 에이전트 시스템에 관한 연구〉</p>
     </div>
   </section>
