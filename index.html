@@ -63,7 +63,7 @@
     background: linear-gradient(#020417ad, transparent 22%, transparent 75%, #020415ed),
                 radial-gradient(ellipse 46% 22% at 86% 0%, #03051897, transparent);
   }
-  header, footer, nav, .track, .symbol, .stage :is(button, a) { display: flex; align-items: center; }
+  header, footer, nav, .track, .symbol, .signature, .stage :is(button, a) { display: flex; align-items: center; }
   header, footer { justify-content: space-between; position: relative; z-index: 1; }
   .stage :is(a, button) { justify-content: center; min-height: 44px; white-space: nowrap; }
   .signature { gap: 11px; font: 700 clamp(12px, 1.12vw, 18px)/1 Arial, sans-serif; letter-spacing: .16em; }
@@ -144,6 +144,8 @@
   }
   article .security { font-size: min(6.5vw, 10dvh, 100px); }
   .security span { display: block; margin-top: .1em; font-size: .62em; font-weight: 500; }
+  article .security, article .paper { margin-block: min(2.8vw, 2.65dvh); }
+  .grade { white-space: nowrap; }
   article p, article li {
     color: var(--soft);
     font-size: clamp(13px, min(1.87vw, 2.85dvh), 23px);
@@ -153,9 +155,15 @@
   }
   article p { margin: auto; max-width: min(22em, 57dvh); text-wrap: balance; }
   em { font-style: normal; opacity: .62; }
-  .affiliation { max-width: none; letter-spacing: .012em; }
+  article .affiliation { max-width: none; letter-spacing: .012em; color: var(--accent); }
   .affiliation em { margin: 0 .42em; color: var(--accent); }
-  article .award { font-size: min(5vw, 8.1dvh, 80px); margin-block: min(1.7vw, 2.5dvh); }
+  article .detail, article .affiliation, article .result {
+    margin-top: .72em;
+    font-size: clamp(12px, min(1.58vw, 2.36dvh), 19px);
+    line-height: 1.55;
+  }
+  article .detail { max-width: min(25em, 57dvh); color: #cddcf4; }
+  article .award { font-size: min(4.65vw, 7.6dvh, 76px); margin-block: min(1.55vw, 2.25dvh); }
   article ul { list-style: none; padding: 0; width: fit-content; max-width: 100%; margin: auto; text-align: left; }
   article li {
     display: grid;
@@ -165,77 +173,24 @@
     padding: .31em 0;
     letter-spacing: -.03em;
   }
-  article strong { color: var(--accent); }
+  article strong { color: #ffdb9d; }
+  .award-list { width: fit-content; margin: auto; max-width: 100%; text-align: left; }
+  .award-list h3 { margin: .62em 0 .18em; font-size: clamp(11px, min(1.44vw, 2.1dvh), 17px); color: #d1d7e8; }
+  .award-list ul { width: auto; }
+  .award-list li { padding: .12em 0; line-height: 1.36; }
   article .paper { font-size: min(5vw, 8dvh, 80px); }
-  .paper-title { margin-top: .7em; font-size: clamp(13px, min(1.7vw, 2.55dvh), 21px); }
+  .paper-title { margin-top: .55em; font-size: clamp(13px, min(1.7vw, 2.55dvh), 21px); }
   .event { font-weight: 600; color: #fff; }
-  article .rank { font-size: min(8.3vw, 13.8dvh, 132px); }
-  .rank span { font-size: .54em; font-weight: 600; }
-  footer { gap: clamp(16px, 2.2vw, 38px); font-size: clamp(13px, 1.14vw, 17px); font-weight: 500; }
-  .advance, .playback, .read { gap: .71em; }
-  .arrow {
-    display: grid;
-    place-content: center;
-    width: 1.9em;
-    aspect-ratio: 1;
-    border: 1px solid #f6f9ff70;
-    border-radius: 50%;
-    font: 400 1.45em/1 Arial, sans-serif;
-  }
-  .advance:hover .arrow { background: var(--ink); color: var(--paper); }
-  .stage .playback {
-    min-height: 2.78em;
-    min-width: 8.22em;
-    padding: 0 1.1em;
-    border: 1px solid #c8dcff59;
-    border-radius: 2em;
-    background: #101935b0;
-    box-shadow: inset 0 0 14px #9cbfff20;
-  }
-  .playback:hover { background: #2b365e; }
-  .playback::before {
-    content: "";
-    width: .78em;
-    height: .85em;
-    background: currentColor;
-    clip-path: polygon(7% 0, 98% 50%, 7% 100%);
-  }
-  .playback[aria-pressed="true"]::before {
-    clip-path: polygon(0 0, 35% 0, 35% 100%, 65% 100%, 65% 0, 100% 0, 100% 100%, 0 100%);
-  }
-  .read { color: var(--soft); }
-  .read:hover { color: var(--accent); }
-  .track { margin-left: auto; font: 500 clamp(12px, 1vw, 16px)/1 var(--mono); }
+  article .contest-title { font-size: min(6.85vw, 6.25dvh, 68px); line-height: 1.24; }
+  .contest-title span { display: block; }
+  article .result { font-weight: 500; color: #d0dcef; letter-spacing: .04em; }
+  .track { margin: auto; font: 500 clamp(12px, 1vw, 16px)/1 var(--mono); }
   .track span { margin: 0 .7em; }
   .track span:last-child { margin-right: 0; color: var(--soft); }
   .track button { width: clamp(23px, 3.7vw, 60px); }
   .track button::before { content: ""; width: calc(100% - 5px); height: 2px; background: #f9faff45; }
   .track button[aria-current]::before, .track button:hover::before { background: var(--accent); }
-  dialog {
-    background: #090e23;
-    color: var(--ink);
-    border: 1px solid #cce3ff38;
-    border-radius: 19px;
-    width: min(770px, 94vw);
-    max-height: 88dvh;
-    overscroll-behavior: contain;
-    padding: 0;
-    scrollbar-color: #394569 transparent;
-  }
-  dialog::backdrop { background: #010316ad; backdrop-filter: blur(12px); }
-  dialog form { position: sticky; top: 0; height: 0; z-index: 1; }
-  .close {
-    position: absolute;
-    top: 13px;
-    right: 16px;
-    width: 42px;
-    height: 42px;
-    background: #121933;
-    border: 1px solid #e4ecff33;
-    border-radius: 50%;
-    font: 300 26px/1 Arial, sans-serif;
-  }
-  .close:hover { background: #263059; }
+  @media screen { .stage:not([hidden]) + .records { display: none; } }
   .records {
     max-width: 830px;
     margin: auto;
@@ -257,28 +212,25 @@
   .records dt { color: #b7c6fc; }
   .records small, .copyright { font-size: .88em; color: #b3bfda; }
   .records small { white-space: nowrap; }
-  .copyright { display: flex; justify-content: space-between; border-top: 1px solid #b1caff30; padding-top: 1.5em; }
+  .copyright { border-top: 1px solid #b1caff30; padding-top: 1.5em; }
   @media (max-aspect-ratio: 6/5) {
     article .name { font-size: 14vw; }
     article .project { font-size: 7.1vw; }
     article .security { font-size: 9.3vw; }
     article p { max-width: min(21em, 74vw); font-size: clamp(14px, 2.44vw, 22px); }
-    article .affiliation { max-width: none; }
+    article .detail, article .affiliation, article .result { font-size: clamp(12px, 2.08vw, 18px); }
+    article .detail { max-width: 70vw; }
     article .award, article .paper { font-size: 7vw; }
-    article .rank { font-size: 11vw; }
     article li { font-size: clamp(12px, 2.42vw, 21px); }
     article .paper-title { font-size: clamp(13px, 2.16vw, 19px); }
   }
   @media (max-width: 710px) {
     .signature { font-size: 12px; min-width: 32px; }
     nav { gap: clamp(12px, 3vw, 21px); }
-    .signature > span:last-child, .read span, .advance .prompt { display: none; }
-    footer { gap: 12px; font-size: 13px; }
-    .read { min-width: 32px; }
-    .track { flex: 1; justify-content: flex-end; }
+    .signature > span:last-child { display: none; }
+    .track { flex: 1; justify-content: center; }
     .track button { flex: 1 1 0; min-width: 0; max-width: 44px; }
     .track span { margin: 0 .48em; }
-    .stage .playback { min-width: 7.6em; padding: 0 .7em; gap: .48em; }
   }
   @media (max-width: 560px) {
     .stage:not([hidden]) { --edge: clamp(8px, 2.5dvh, 22px); }
@@ -291,25 +243,16 @@
     article .security { font-size: 11vw; }
     .security span { display: inline; font-size: .5em; }
     article p, article .paper-title { max-width: 76vw; font-size: clamp(13px, 3.55vw, 17px); }
-    article .affiliation { max-width: none; }
+    article .detail, article .affiliation, article .result { font-size: clamp(12px, 3.25vw, 15px); }
+    article .detail { max-width: 73vw; }
     article .award, article .paper { font-size: 8.2vw; }
-    article .award { margin-block: 2.55vw; }
+    article .award { margin-block: 2vw; }
+    .award-list { max-width: 78vw; }
     article ul { max-width: 79vw; }
     article li { font-size: clamp(12px, 3.33vw, 16px); line-height: 1.4; }
-    article .rank { font-size: 13vw; }
     .records section { grid-template-columns: 1fr; }
     .records h3 { margin-bottom: .26em; }
     .records small { display: block; }
-  }
-  @media (max-width: 465px) {
-    footer { display: grid; grid-template-columns: auto 1fr auto; gap: 0 10px; }
-    .track { grid-row: 1; grid-column: 1 / -1; margin: 0; justify-content: center; }
-    .track button { max-width: 53px; }
-    .stage .playback { justify-self: center; min-width: 8.18em; height: 39px; }
-    .advance, .stage .read { width: 44px; }
-    .slides { padding-bottom: 0; transform: translateY(1dvh); }
-    .arrow { width: 2.04em; }
-    .read svg { width: 20px; height: 22px; }
   }
   @media (max-height: 500px) and (orientation: landscape) {
     .stage:not([hidden]) { --edge: 4px; --pad: 3.5vw; }
@@ -318,27 +261,29 @@
     nav a { font-size: 12px; }
     article :is(h1,h2) { margin: 2.7dvh 0; }
     article p, article .paper-title { font-size: clamp(11px, 3.15dvh, 14px); max-width: 62dvh; line-height: 1.5; }
-    article .affiliation { max-width: none; }
+    article .detail, article .affiliation, article .result { font-size: clamp(11px, 2.7dvh, 13px); margin-top: .46em; line-height: 1.35; }
+    article .detail { max-width: 61dvh; }
+    .award-list h3 { margin: .25em 0 .08em; font-size: 10px; }
+    .award-list li { padding: .06em 0; }
     article .award { margin-block: 1.6dvh; }
     article ul { padding: 0 6px; background: radial-gradient(ellipse, #070414bb 50%, transparent); }
     article li { font-size: clamp(11px, 2.8dvh, 13px); line-height: 1.33; padding: .17em 0; }
     .paper-title { margin-top: .5em; }
-    footer { font-size: 12px; }
+  }
+  @media (max-height: 430px) and (orientation: landscape) {
+    .slides { padding-bottom: 8dvh; }
+    .eyebrow { display: none; }
+    article :is(h1, h2), article .security, article .paper { margin-block: 1.4dvh; }
+    article .name { font-size: 15dvh; }
+    article .security { font-size: 8dvh; }
+    .security span { display: inline; font-size: .53em; }
+    article .detail, article .paper-title { margin-top: .24em; line-height: 1.28; }
   }
   @media (prefers-reduced-motion: reduce) { nav a::after { transition: none; } }
   @media print {
     :root { color-scheme: light; }
-    .stage:not([hidden]), dialog form, .copyright a { display: none; }
-    dialog, dialog:not([open]) {
-      position: static;
-      display: block;
-      width: 100%;
-      max-width: none;
-      max-height: none;
-      border: 0;
-      overflow: visible;
-    }
-    :root, dialog, dialog::backdrop { background: #fff; }
+    .stage:not([hidden]) { display: none; }
+    :root { background: #fff; }
     .records, .records * { color: #101322 !important; }
     .records { font-size: 11pt; padding: 0; }
     .records section { break-inside: avoid; border-color: #bbb; }
@@ -349,10 +294,10 @@
 <main class="stage" hidden aria-label="유서준 포트폴리오">
   <canvas aria-hidden="true"></canvas>
   <header>
-    <a class="signature" href="#top" data-scene="0" aria-label="유서준 포트폴리오 처음으로">
+    <div class="signature">
       <span class="symbol" aria-hidden="true"><i></i><i></i><i></i></span>
       <span>PORTFOLIO</span>
-    </a>
+    </div>
     <nav aria-label="포트폴리오 목차">
       <a href="#now" data-scene="0">소개</a>
       <a href="#projects" data-scene="1">프로젝트</a>
@@ -365,47 +310,51 @@
     <article>
       <div class="eyebrow">AI &amp; SECURITY</div>
       <h1 class="name"><span>유서준</span></h1>
+      <p>연구 과제의 중복을 찾고 외부 AI에 보내는 민감한 정보를 보호하는 도구를 만듭니다.</p>
       <p class="affiliation">Knights Frontier 3기 <em>/</em> K-Shield Jr.</p>
     </article>
     <article aria-hidden="true">
       <div class="eyebrow">PROJECT <em>/</em> 01</div>
       <h2 lang="en" class="project">R&amp;D MetaScope</h2>
-      <p>국가 연구개발 과제의 중복 여부와 연구비 수령 여부를 확인합니다.</p>
+      <p>국가 연구개발 과제를 서로 비교해 연구 내용이 겹치는 과제를 찾습니다.</p>
+      <p class="detail">각 과제가 실제로 연구비를 받았는지도 확인해 같은 연구에 지원이 겹쳤는지 검토할 수 있습니다.</p>
     </article>
     <article aria-hidden="true">
       <div class="eyebrow">PROJECT <em>/</em> 02</div>
       <h2 lang="en" class="security">N2SF <span>Security Engine</span></h2>
-      <p>외부 AI에 보내는 정보의 등급에 따라 전송을 막거나 민감한 부분을 가립니다.</p>
+      <p>외부 AI로 보낼 <span class="grade">기밀(C)과</span> <span class="grade">민감(S)</span> 정보를 가리거나 전송을 차단합니다.</p>
+      <p class="detail"><span class="grade">공개(O)</span> 정보라도 이전 대화와 합쳤을 때 기밀이나 민감한 내용이 드러나면 전송을 막습니다.</p>
     </article>
     <article aria-hidden="true">
       <div class="eyebrow">AWARDS</div>
       <h2 class="award">수상 기록</h2>
-      <ul>
-        <li><strong>대상</strong><span>대구대학교 AI SW 바이브코딩 해커톤</span></li>
-        <li><strong>우수상</strong><span>Google AI Agent Challenge</span></li>
-        <li><strong>우수상</strong><span>대구대학교 AI 창의 아이디어 부트캠프</span></li>
-        <li><strong>장려상</strong><span>Upstage AI Agent hackathon</span></li>
-      </ul>
+      <div class="award-list">
+        <h3>대구대학교</h3>
+        <ul>
+          <li><strong>대상</strong><span>AI SW 바이브코딩 해커톤</span></li>
+          <li><strong>우수상</strong><span>AI 창의 아이디어 부트캠프</span></li>
+        </ul>
+        <h3>대구, 울산, 경북</h3>
+        <ul>
+          <li><strong>우수상</strong><span>Google AI Agent Challenge</span></li>
+          <li><strong>장려상</strong><span>Upstage AI Agent hackathon</span></li>
+        </ul>
+      </div>
     </article>
     <article aria-hidden="true">
       <div class="eyebrow">CONFERENCE</div>
       <h2 class="paper">포스터 세션 발표</h2>
       <p class="event">한국산업정보학회 추계학술대회</p>
-      <p class="paper-title">블랙박스 환경에서의 자율 침투 테스트를 위한 멀티 에이전트 시스템에 관한 연구</p>
+      <p class="paper-title">시스템 내부를 볼 수 없는 환경에서 여러 AI 에이전트가 협력하는 방식을 다뤘습니다.</p>
+      <p class="detail">〈블랙박스 환경에서의 자율 침투 테스트를 위한 멀티 에이전트 시스템에 관한 연구〉</p>
     </article>
     <article aria-hidden="true">
       <div class="eyebrow">COMPETITION</div>
-      <h2 class="rank"><span>최종</span> 21위</h2>
-      <p class="event">2026 제2회 영남권 사이버 공격 방어 대회</p>
+      <h2 class="contest-title"><span>2026 제2회 영남권</span> 사이버 공격 방어 대회</h2>
+      <p class="result">예선 21위</p>
     </article>
   </div>
   <footer>
-    <button class="advance" type="button" aria-label="다음 장면"><span class="arrow" aria-hidden="true">↓</span><span class="prompt">스크롤</span></button>
-    <button class="playback" type="button" aria-pressed="false">연속 재생</button>
-    <button class="read" type="button" aria-haspopup="dialog" aria-label="전체 이력 보기">
-      <svg width="17" height="19" viewBox="0 0 18 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linejoin="round"><path d="M3 1.5h8l4 4v13H3zM11 1.5v4h4M6 9h6m-6 3h6m-6 3h4"/></svg>
-      <span>이력 보기</span>
-    </button>
     <div class="track" role="group" aria-label="장면 이동">
       <span class="current">01</span>
       <button type="button" data-scene="0" aria-label="소개"></button>
@@ -418,23 +367,20 @@
     </div>
   </footer>
 </main>
-<dialog aria-labelledby="record-title">
-  <form method="dialog"><button class="close" type="submit" autofocus aria-label="이력 닫기">×</button></form>
-</dialog>
 <div class="records" id="top">
   <div class="kicker">AI &amp; SECURITY</div>
   <h2 id="record-title">유서준</h2>
   <section id="now">
     <h3>진행 중</h3>
-    <p>Knights Frontier 3기 <br>K-Shield Jr.</p>
+    <div><p>Knights Frontier 3기 / K-Shield Jr.</p><p>연구 과제의 중복을 찾고 외부 AI에 보내는 민감한 정보를 보호하는 도구를 만듭니다.</p></div>
   </section>
   <section id="projects">
     <h3>프로젝트</h3>
     <div>
       <h4>R&amp;D MetaScope</h4>
-      <p>국가 연구개발 과제의 중복 여부와 연구비 수령 여부를 확인합니다.</p>
+      <p>국가 연구개발 과제를 서로 비교해 연구 내용이 겹치는 과제를 찾습니다. 각 과제가 실제로 연구비를 받았는지도 확인해 같은 연구에 지원이 겹쳤는지 검토할 수 있습니다.</p>
       <h4 id="security">N2SF_Security_Engine</h4>
-      <p>외부 AI 모델에 S등급이나 C등급 정보를 보낼 때 전송을 막거나 민감한 부분을 가립니다. O등급 정보도 이전 대화와 합쳐 S등급이나 C등급 정보가 되면 전송을 차단합니다.</p>
+      <p>외부 AI로 보낼 기밀(C)과 민감(S) 정보를 가리거나 전송을 차단합니다. 공개(O) 정보라도 이전 대화와 합쳤을 때 기밀이나 민감한 내용이 드러나면 전송을 막습니다.</p>
     </div>
   </section>
   <section id="awards">
@@ -451,14 +397,15 @@
     <div>
       <h4>한국산업정보학회 추계학술대회</h4>
       <p>포스터 세션 발표</p>
-      <p>블랙박스 환경에서의 자율 침투 테스트를 위한 멀티 에이전트 시스템에 관한 연구</p>
+      <p>시스템 내부를 볼 수 없는 환경에서 여러 AI 에이전트가 협력하는 방식을 다뤘습니다.</p>
+      <p>〈블랙박스 환경에서의 자율 침투 테스트를 위한 멀티 에이전트 시스템에 관한 연구〉</p>
     </div>
   </section>
   <section id="contest">
     <h3>대회</h3>
-    <div><h4>2026 제2회 영남권 사이버 공격 방어 대회</h4><p>최종 21위</p></div>
+    <div><h4>2026 제2회 영남권 사이버 공격 방어 대회</h4><small>예선 21위</small></div>
   </section>
-  <div class="copyright">© 2026 유서준 <a href="#top">맨 위로 ↑</a></div>
+  <div class="copyright">© 2026 유서준</div>
 </div>
 <script>
 (() => {
@@ -1739,14 +1686,10 @@
   function mount(stage) {
     const canvas = stage.querySelector("canvas");
     const ctx = canvas.getContext("2d", {alpha: false});
-    const dialog = document.querySelector("dialog");
-    const records = document.querySelector(".records");
-    if (!ctx || !dialog.showModal || !window.ResizeObserver || !window.IntersectionObserver) return;
+    if (!ctx || !window.ResizeObserver || !window.IntersectionObserver) return;
     const slides = [...stage.querySelectorAll("article")];
     const progress = stage.querySelector(".current");
-    const advance = stage.querySelector(".advance");
     const nav = [...stage.querySelectorAll("[data-scene]")];
-    const playback = stage.querySelector(".playback");
     const ids = ["now", "projects", "security", "awards", "paper", "contest"];
     const linkedScene = () => Math.max(0, ids.indexOf(location.hash.slice(1)));
     const view = { px: 0, py: 0, focus: 0, time: 0 };
@@ -1758,66 +1701,15 @@
     let width = 0, height = 0, density = 1;
     let scheduled = 0, previousTime = 0, settleTimer;
     let drag = null;
-    let flight = null, playing = false, playTimer, prepared = -1;
+    let flight = null, prepared = -1;
     let wheelStart = null, wheelDistance = 0;
-    dialog.append(records);
     stage.hidden = false;
-
-    function stopPlayback() {
-      if (!playing) return;
-      clearTimeout(playTimer);
-      playTimer = null;
-      playing = false;
-      playback.setAttribute("aria-pressed", "false");
-      playback.textContent = "연속 재생";
-    }
-    function queueNext() {
-      if (target === last) {
-        stopPlayback();
-        return;
-      }
-      playTimer = setTimeout(() => {
-        playTimer = null;
-        go(target + 1, true);
-      }, [1650, 3150, 3650, 4800, 4650][target]);
-    }
-    playback.addEventListener("click", () => {
-      if (playing) {
-        jump(Math.round(position));
-        return;
-      }
-      clearTimeout(settleTimer);
-      wheelStart = null;
-      playing = true;
-      playback.setAttribute("aria-pressed", "true");
-      playback.textContent = "정지";
-      const start = selected === last ? 0 : clamp(Math.round(position), last);
-      if (start === 0) position = reduced.matches ? 0 : -1;
-      go(start, true);
-    });
-    stage.querySelector(".read").addEventListener("click", () => {
-      jump(selected);
-      dialog.showModal();
-      dialog.scrollTop = 0;
-      visibilityChanged();
-    });
-    dialog.addEventListener("close", visibilityChanged);
-    dialog.addEventListener("click", event => {
-      if (event.target === dialog) dialog.close();
-    });
-    records.querySelector("a").addEventListener("click", event => {
-      event.preventDefault();
-      dialog.scrollTo({top: 0, behavior: reduced.matches ? "auto" : "smooth"});
-    });
 
     function showStory() {
       const active = Math.max(0, Math.round(position));
       if (active !== selected) {
         selected = active;
         progress.textContent = String(active + 1).padStart(2, "0");
-        advance.querySelector(".arrow").textContent = active === last ? "↑" : "↓";
-        advance.querySelector(".prompt").textContent = active === last ? "처음으로" : "스크롤";
-        advance.setAttribute("aria-label", active === last ? "처음으로" : "다음 장면");
         nav.forEach(button => {
           const isProject = button.closest("nav") && active === 2;
           const current = Number(button.dataset.scene) === (isProject ? 1 : active);
@@ -1864,7 +1756,7 @@
     }
 
     function requestDraw() {
-      if (visible && !dialog.open && !document.hidden && !scheduled) scheduled = requestAnimationFrame(update);
+      if (visible && !document.hidden && !scheduled) scheduled = requestAnimationFrame(update);
     }
     function prepareNeighbor(index) {
       if (!window.requestIdleCallback || index === last || index === prepared) return;
@@ -1878,7 +1770,7 @@
     }
     function update(time) {
       scheduled = 0;
-      if (!visible || dialog.open || document.hidden || !water) return;
+      if (!visible || document.hidden || !water) return;
       const moving = position !== target || drag || time < wakeUntil;
       const interval = moving ? 15 : 32;
       if (previousTime && time - previousTime < interval - 1) {
@@ -1918,7 +1810,6 @@
         if (Number.isInteger(target) && !drag && wheelStart === null && linkedScene() !== target) {
           history.replaceState(null, "", "#" + ids[target]);
         }
-        if (playing && !playTimer) queueNext();
       }
       if (!reduced.matches || position !== target) requestDraw();
       else previousTime = 0;
@@ -1928,14 +1819,12 @@
       if (reduced.matches) target = Math.round(target);
       flight = null;
       if (ease && !reduced.matches) {
-        const baseDuration = playing ? 2030 : 1160;
-        const duration = baseDuration * Math.min(1.1, Math.sqrt(Math.abs(target - position)));
+        const duration = 1160 * Math.min(1.1, Math.sqrt(Math.abs(target - position)));
         if (duration > 0) flight = { from: position, start: performance.now(), duration };
       }
       requestDraw();
     }
     function jump(value) {
-      stopPlayback();
       clearTimeout(settleTimer);
       wheelStart = null;
       go(value, true);
@@ -1947,13 +1836,9 @@
       if (index !== linkedScene()) history.pushState(null, "", "#" + ids[index]);
       jump(index);
     }));
-    window.addEventListener("hashchange", () => {
-      if (dialog.open) dialog.close();
-      jump(linkedScene());
-    });
-    advance.addEventListener("click", () => jump(selected === last ? 0 : selected + 1));
+    window.addEventListener("hashchange", () => jump(linkedScene()));
     document.addEventListener("keydown", event => {
-      if (dialog.open || event.ctrlKey || event.metaKey || event.altKey) return;
+      if (event.ctrlKey || event.metaKey || event.altKey) return;
       const steps = {ArrowLeft: -1, ArrowUp: -1, ArrowRight: 1, ArrowDown: 1, PageUp: -1, PageDown: 1};
       if (event.key === " " && !event.target.closest("a, button")) steps[" "] = event.shiftKey ? -1 : 1;
       if (event.key !== "Home" && event.key !== "End" && !Object.hasOwn(steps, event.key)) return;
@@ -1966,8 +1851,7 @@
       const delta = event.deltaY * (event.deltaMode === 1 ? 18 : event.deltaMode === 2 ? height : 1);
       if (wheelStart === null) {
         if ((target === 0 && delta < 0) || (target === last && delta > 0)) return;
-        wheelStart = playing ? Math.max(0, Math.round(position)) : Math.round(target);
-        stopPlayback();
+        wheelStart = Math.round(target);
         wheelDistance = 0;
       }
       event.preventDefault();
@@ -2025,8 +1909,6 @@
       if (!drag || drag.id !== event.pointerId || drag.wet) return;
       const dy = drag.y - pointer.y;
       if (!drag.scrolling && Math.abs(dy) > Math.max(12, Math.abs(pointer.x - drag.x) * 1.2)) {
-        if (playing) drag.start = Math.max(0, Math.round(position));
-        stopPlayback();
         clearTimeout(settleTimer);
         wheelStart = null;
         drag.scrolling = true;
@@ -2048,12 +1930,11 @@
     stage.addEventListener("lostpointercapture", release);
     stage.addEventListener("pointerleave", () => { if (!drag) clearFocus(); });
     function visibilityChanged() {
-      if (document.hidden || !visible || dialog.open) {
+      if (document.hidden || !visible) {
         cancelAnimationFrame(scheduled);
         scheduled = 0;
         previousTime = 0;
         pointer.active = false;
-        stopPlayback();
       } else {
         requestDraw();
       }
@@ -2073,7 +1954,6 @@
       width = stage.clientWidth;
       height = stage.clientHeight;
       if (!width || !height) {
-        stopPlayback();
         return;
       }
       // Cap the canvas work on large displays. All typography stays at native resolution.
