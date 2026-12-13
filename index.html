@@ -161,8 +161,7 @@
     pointer-events: auto;
     width: fit-content;
     margin: clamp(12px, 2.5dvh, 28px) auto 0;
-    padding: 6px 7px 6px 1.35em;
-    gap: 1.1em;
+    padding: .7em 1.65em;
     border: 1px solid #fff;
     border-radius: 99px;
     color: #0a1336;
@@ -184,28 +183,9 @@
     opacity: 0;
     transition: opacity .22s;
   }
-  .blog-link span {
-    display: grid;
-    place-items: center;
-    overflow: hidden;
-    width: 2.12em;
-    aspect-ratio: 1;
-    border-radius: 50%;
-    color: white;
-    background: #111b46;
-    transition: background .2s;
-  }
-  .blog-link svg { width: 1.15em; height: 1.15em; }
   .blog-link:is(:hover,:focus-visible) { box-shadow: 0 0 0 4px #99dfff36, 0 0 38px #749bffad; }
   .blog-link:is(:hover,:focus-visible,:active)::before { opacity: 1; }
-  .blog-link:is(:hover,:focus-visible) span { background: #343ec0; }
-  .blog-link:is(:hover,:focus-visible) svg { animation: launch .48s ease-out; }
   .blog-link:active { transform: scale(.955); }
-  @keyframes launch {
-    40% { transform: translate(120%, -120%); opacity: 0; }
-    41% { transform: translate(-120%, 120%); opacity: 0; }
-    100% { transform: translate(0, 0); opacity: 1; }
-  }
   article .detail, article .result {
     margin-top: .72em;
     font-size: clamp(12px, min(1.58vw, 2.36dvh), 19px);
@@ -388,8 +368,7 @@
     article .detail, article .paper-title { margin-top: .24em; line-height: 1.28; }
   }
   @media (prefers-reduced-motion: reduce) {
-    nav a::after, .blog-link, .blog-link::before, .blog-link span { transition: none; }
-    .blog-link:is(:hover,:focus-visible) svg { animation: none; }
+    nav a::after, .blog-link, .blog-link::before { transition: none; }
     .blog-link:active { transform: none; }
   }
   @media print {
@@ -422,14 +401,7 @@
       <h1 class="name"><span>유서준</span></h1>
       <p>Offensive Security와 AI 분야를 공부하는 학생입니다.</p>
       <a class="blog-link" href="https://kiukmaster.com/" target="_blank" rel="noopener noreferrer"
-         aria-label="블로그 가기 (새 탭에서 열림)" title="kiukmaster.com (새 탭에서 열림)">
-        블로그 가기
-        <span aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M5 19 19 5M6 5h13v13"/>
-          </svg>
-        </span>
-      </a>
+         aria-label="블로그 가기 (새 탭에서 열림)" title="kiukmaster.com (새 탭에서 열림)">블로그 가기</a>
     </article>
     <article aria-hidden="true">
       <div class="eyebrow">EDUCATION</div>
