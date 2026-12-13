@@ -230,8 +230,8 @@
     width: 1px;
     background: linear-gradient(#80ffe7, #7acaff, #ffdf9f);
   }
-  .learning dt { position: relative; font-weight: 700; }
-  .learning dt::before {
+  .learning h3 { position: relative; font-size: inherit; font-weight: 700; }
+  .learning h3::before {
     content: "";
     position: absolute;
     top: .44em;
@@ -242,10 +242,10 @@
     background: #e5ffff;
     box-shadow: 0 0 .38em #84ffdf, 0 0 .9em #40ead6;
   }
-  .learning dd { margin-top: .2em; font-size: .78em; color: #d3e7ef; }
-  .learning dd + dt { margin-top: .78em; }
-  .learning dt:last-of-type::before { background: #fff3cb; box-shadow: 0 0 .6em #ffce80; }
-  .learning dd:last-child { color: #ffe2ac; font-weight: 600; }
+  .learning p { margin: .2em 0 0; max-width: none; font: inherit; font-size: .78em; letter-spacing: inherit; color: #d3e7ef; }
+  .learning h3:not(:first-child) { margin-top: .78em; }
+  .learning h3:last-of-type::before { background: #fff3cb; box-shadow: 0 0 .6em #ffce80; }
+  .learning p:last-child { color: #ffe2ac; font-weight: 600; }
   article .award { font-size: min(4.65vw, 7.6dvh, 76px); margin-block: min(1.55vw, 2.25dvh); }
   article ul { list-style: none; padding: 0; width: fit-content; max-width: 100%; margin: auto; text-align: left; }
   article li {
@@ -308,7 +308,7 @@
   .records section { grid-template-columns: 6.5em 1fr; padding: 1.25em 0; border-top: 1px solid #b1caff30; }
   .records h3, .records h4 { font-size: 1em; color: var(--accent); }
   .records h4 { color: #fff; }
-  .records p + h4 { margin-top: 1em; }
+  .records h4:not(:first-child) { margin-top: 1em; }
   .records dl { grid-template-columns: 3em 1fr; }
   .records dt { color: #b7c6fc; }
   .records small, .copyright { font-size: .88em; color: #b3bfda; }
@@ -371,8 +371,8 @@
     .award-list li { padding: .06em 0; }
     article .award, article .education { margin-block: 1.6dvh; }
     .learning { font-size: clamp(12px, 3.45dvh, 16px); line-height: 1.2; }
-    .learning dd { margin-top: .08em; font-size: .86em; }
-    .learning dd + dt { margin-top: .38em; }
+    .learning p { margin-top: .08em; font-size: .86em; }
+    .learning h3:not(:first-child) { margin-top: .38em; }
     article ul { padding: 0 6px; background: radial-gradient(ellipse, #070414bb 50%, transparent); }
     article li { font-size: clamp(11px, 2.8dvh, 13px); line-height: 1.33; padding: .17em 0; }
     article .event, article .paper-title { max-width: 68dvh; }
@@ -434,14 +434,13 @@
     <article aria-hidden="true">
       <div class="eyebrow">EDUCATION</div>
       <h2 class="education">교육이력</h2>
-      <dl class="learning">
-        <dt>Knights Frontier 3기</dt>
-        <dd>HSPACE 보안 세미나와 팀 프로젝트</dd>
-        <dt>K-Shield Jr.</dt>
-        <dd>한국인터넷진흥원 정보보호 실무 교육</dd>
-        <dt>2026 FSL 동아리 지원 사업</dt>
-        <dd>대구대학교 대표</dd>
-      </dl>
+      <div class="learning">
+        <h3>Knights Frontier 3기</h3>
+        <h3>K-Shield Jr.</h3>
+        <p>한국인터넷진흥원 정보보호 실무 교육</p>
+        <h3>2026 FSL 동아리 지원 사업</h3>
+        <p>대구대학교 대표</p>
+      </div>
     </article>
     <article aria-hidden="true">
       <div class="eyebrow">PROJECT <em>/</em> 01</div>
@@ -511,7 +510,6 @@
     <h3>교육이력</h3>
     <div>
       <h4>Knights Frontier 3기</h4>
-      <p>HSPACE 보안 세미나와 팀 프로젝트</p>
       <h4>K-Shield Jr.</h4>
       <p>한국인터넷진흥원 정보보호 실무 교육</p>
       <h4>2026 FSL 동아리 지원 사업</h4>
