@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#030510">
-<meta name="description" content="유서준의 AI와 정보보안 포트폴리오. R&amp;D MetaScope, N2SF Security Engine, 수상 기록과 학술대회 발표, 대회 참가 이력을 소개합니다.">
+<meta name="description" content="유서준의 AI와 정보보안 포트폴리오. 교육이력, R&amp;D MetaScope, N2SF Security Engine, 수상 기록과 학술대회 발표, 대회 참가 이력을 소개합니다.">
 <title>유서준 포트폴리오 | AI &amp; Security</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' rx='11' fill='%23070b24'/%3E%3Cpath d='M7 34 17 12h6L13 34zm18 0L35 12h6L31 34z' fill='white'/%3E%3Cpath d='m17 32 7-16h6l-7 16z' fill='%239cddff'/%3E%3C/svg%3E">
 <style>
@@ -100,6 +100,7 @@
     text-shadow: 0 2px 12px #030411e6, 0 0 30px #020416;
   }
   article[aria-hidden="true"] { opacity: 0; }
+  article:first-child { margin-bottom: min(3.4dvh, 26px); }
   .eyebrow, .kicker {
     font: 600 clamp(11px, min(1.6vw, 2.4dvh), 18px)/1.3 var(--mono);
     color: #dcecff;
@@ -123,6 +124,7 @@
     letter-spacing: -.05em;
   }
   article .name {
+    margin-block: min(2.2vw, 2.6dvh);
     font-size: min(10.8vw, 17.8dvh, 184px);
     font-weight: 800;
     letter-spacing: .095em;
@@ -155,14 +157,97 @@
   }
   article p { margin: auto; max-width: min(22em, 57dvh); text-wrap: balance; }
   em { font-style: normal; opacity: .62; }
-  article .affiliation { max-width: none; letter-spacing: .012em; color: var(--accent); }
-  .affiliation em { margin: 0 .42em; color: var(--accent); }
-  article .detail, article .affiliation, article .result {
+  .blog-link {
+    position: relative;
+    isolation: isolate;
+    pointer-events: auto;
+    width: fit-content;
+    margin: clamp(12px, 2.5dvh, 28px) auto 0;
+    padding: 6px 7px 6px 1.35em;
+    gap: 1.1em;
+    border: 1px solid #fff;
+    border-radius: 99px;
+    color: #0a1336;
+    font-size: clamp(15px, min(1.5vw, 2.25dvh), 20px);
+    font-weight: 750;
+    letter-spacing: -.03em;
+    text-shadow: none;
+    background: linear-gradient(115deg, #f8ffff, #c9ecff 46%, #ded1ff);
+    box-shadow: 0 4px 18px #03072daa, 0 0 26px #6fb5ff54;
+    transition: box-shadow .24s, transform .16s;
+  }
+  .blog-link::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: inherit;
+    background: radial-gradient(ellipse 58% 180% at var(--x, 50%) var(--y, 50%), #fff 5%, #ffffff00 90%);
+    opacity: 0;
+    transition: opacity .22s;
+  }
+  .blog-link span {
+    display: grid;
+    place-items: center;
+    overflow: hidden;
+    width: 2.12em;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    color: white;
+    background: #111b46;
+    transition: background .2s;
+  }
+  .blog-link svg { width: 1.15em; height: 1.15em; }
+  .blog-link:is(:hover,:focus-visible) { box-shadow: 0 0 0 4px #99dfff36, 0 0 38px #749bffad; }
+  .blog-link:is(:hover,:focus-visible,:active)::before { opacity: 1; }
+  .blog-link:is(:hover,:focus-visible) span { background: #343ec0; }
+  .blog-link:is(:hover,:focus-visible) svg { animation: launch .48s ease-out; }
+  .blog-link:active { transform: scale(.955); }
+  @keyframes launch {
+    40% { transform: translate(120%, -120%); opacity: 0; }
+    41% { transform: translate(-120%, 120%); opacity: 0; }
+    100% { transform: translate(0, 0); opacity: 1; }
+  }
+  article .detail, article .result {
     margin-top: .72em;
     font-size: clamp(12px, min(1.58vw, 2.36dvh), 19px);
     line-height: 1.55;
   }
   article .detail { max-width: min(25em, 57dvh); color: #cddcf4; }
+  article .education { font-size: min(4.65vw, 7.2dvh, 76px); margin-block: min(1.55vw, 2.15dvh); }
+  .learning {
+    width: fit-content;
+    margin: auto;
+    text-align: left;
+    position: relative;
+    padding-left: 1.24em;
+    font-size: clamp(15px, min(2vw, 2.96dvh), 25px);
+    line-height: 1.32;
+    letter-spacing: -.025em;
+  }
+  .learning::before {
+    content: "";
+    position: absolute;
+    inset: .63em auto 1.9em .2em;
+    width: 1px;
+    background: linear-gradient(#80ffe7, #7acaff, #ffdf9f);
+  }
+  .learning dt { position: relative; font-weight: 700; }
+  .learning dt::before {
+    content: "";
+    position: absolute;
+    top: .44em;
+    left: -1.24em;
+    width: .44em;
+    height: .44em;
+    border-radius: 50%;
+    background: #e5ffff;
+    box-shadow: 0 0 .38em #84ffdf, 0 0 .9em #40ead6;
+  }
+  .learning dd { margin-top: .2em; font-size: .78em; color: #d3e7ef; }
+  .learning dd + dt { margin-top: .78em; }
+  .learning dt:last-of-type::before { background: #fff3cb; box-shadow: 0 0 .6em #ffce80; }
+  .learning dd:last-child { color: #ffe2ac; font-weight: 600; }
   article .award { font-size: min(4.65vw, 7.6dvh, 76px); margin-block: min(1.55vw, 2.25dvh); }
   article ul { list-style: none; padding: 0; width: fit-content; max-width: 100%; margin: auto; text-align: left; }
   article li {
@@ -203,6 +288,7 @@
   }
   .records .kicker { font-size: 12px; color: #9bbfff; }
   .records h2 { margin: 6px 0 24px; font-size: 2.2em; color: #fff; }
+  .records a { color: var(--accent); text-decoration: underline; text-underline-offset: .18em; }
   .records section, .records dl { display: grid; gap: .4em 1.1em; }
   .records section { grid-template-columns: 6em 1fr; padding: 1.25em 0; border-top: 1px solid #b1caff30; }
   .records h3, .records h4 { font-size: 1em; color: var(--accent); }
@@ -218,9 +304,10 @@
     article .project { font-size: 7.1vw; }
     article .security { font-size: 9.3vw; }
     article p { max-width: min(21em, 74vw); font-size: clamp(14px, 2.44vw, 22px); }
-    article .detail, article .affiliation, article .result { font-size: clamp(12px, 2.08vw, 18px); }
+    article .detail, article .result { font-size: clamp(12px, 2.08vw, 18px); }
     article .detail { max-width: 70vw; }
-    article .award, article .paper { font-size: 7vw; }
+    article .award, article .paper, article .education { font-size: 7vw; }
+    .learning { font-size: clamp(16px, 2.94vw, 24px); }
     article li { font-size: clamp(12px, 2.42vw, 21px); }
     article .paper-title { font-size: clamp(13px, 2.16vw, 19px); }
   }
@@ -234,8 +321,9 @@
   }
   @media (max-width: 560px) {
     .stage:not([hidden]) { --edge: clamp(8px, 2.5dvh, 22px); }
-    nav { gap: clamp(9px, 3.55vw, 21px); }
-    nav a { font-size: clamp(12px, 3.44vw, 15px); }
+    nav { flex: 1; gap: 0; justify-content: space-between; margin-left: 3vw; }
+    nav a { font-size: clamp(12px, 3.33vw, 15px); }
+    nav a::before { content: ""; position: absolute; inset: 0 -.4em; }
     .slides { padding-bottom: 5vw; }
     article .name { font-size: 16vw; }
     article :is(h1,h2) { margin-block: 4.5vw; }
@@ -243,16 +331,21 @@
     article .security { font-size: 11vw; }
     .security span { display: inline; font-size: .5em; }
     article p, article .paper-title { max-width: 76vw; font-size: clamp(13px, 3.55vw, 17px); }
-    article .detail, article .affiliation, article .result { font-size: clamp(12px, 3.25vw, 15px); }
+    article .detail, article .result { font-size: clamp(12px, 3.25vw, 15px); }
     article .detail { max-width: 73vw; }
-    article .award, article .paper { font-size: 8.2vw; }
-    article .award { margin-block: 2vw; }
+    article .award, article .paper, article .education { font-size: 8.2vw; }
+    article .award, article .education { margin-block: 2vw; }
+    .learning { font-size: clamp(15.5px, 4.18vw, 20px); }
     .award-list { max-width: 78vw; }
     article ul { max-width: 79vw; }
     article li { font-size: clamp(12px, 3.33vw, 16px); line-height: 1.4; }
     .records section { grid-template-columns: 1fr; }
     .records h3 { margin-bottom: .26em; }
     .records small { display: block; }
+  }
+  @media (max-width: 360px) {
+    .signature { display: none; }
+    nav { margin-left: 0; }
   }
   @media (max-height: 500px) and (orientation: landscape) {
     .stage:not([hidden]) { --edge: 4px; --pad: 3.5vw; }
@@ -261,11 +354,16 @@
     nav a { font-size: 12px; }
     article :is(h1,h2) { margin: 2.7dvh 0; }
     article p, article .paper-title { font-size: clamp(11px, 3.15dvh, 14px); max-width: 62dvh; line-height: 1.5; }
-    article .detail, article .affiliation, article .result { font-size: clamp(11px, 2.7dvh, 13px); margin-top: .46em; line-height: 1.35; }
+    article:first-child p { max-width: 20em; }
+    .blog-link { margin-top: 2.2dvh; font-size: 14px; }
+    article .detail, article .result { font-size: clamp(11px, 2.7dvh, 13px); margin-top: .46em; line-height: 1.35; }
     article .detail { max-width: 61dvh; }
     .award-list h3 { margin: .25em 0 .08em; font-size: 10px; }
     .award-list li { padding: .06em 0; }
-    article .award { margin-block: 1.6dvh; }
+    article .award, article .education { margin-block: 1.6dvh; }
+    .learning { font-size: clamp(12px, 3.45dvh, 16px); line-height: 1.2; }
+    .learning dd { margin-top: .08em; font-size: .86em; }
+    .learning dd + dt { margin-top: .38em; }
     article ul { padding: 0 6px; background: radial-gradient(ellipse, #070414bb 50%, transparent); }
     article li { font-size: clamp(11px, 2.8dvh, 13px); line-height: 1.33; padding: .17em 0; }
     .paper-title { margin-top: .5em; }
@@ -279,7 +377,11 @@
     .security span { display: inline; font-size: .53em; }
     article .detail, article .paper-title { margin-top: .24em; line-height: 1.28; }
   }
-  @media (prefers-reduced-motion: reduce) { nav a::after { transition: none; } }
+  @media (prefers-reduced-motion: reduce) {
+    nav a::after, .blog-link, .blog-link::before, .blog-link span { transition: none; }
+    .blog-link:is(:hover,:focus-visible) svg { animation: none; }
+    .blog-link:active { transform: none; }
+  }
   @media print {
     :root { color-scheme: light; }
     .stage:not([hidden]) { display: none; }
@@ -300,10 +402,11 @@
     </div>
     <nav aria-label="포트폴리오 목차">
       <a href="#now" data-scene="0">소개</a>
-      <a href="#projects" data-scene="1">프로젝트</a>
-      <a href="#awards" data-scene="3">수상</a>
-      <a href="#paper" data-scene="4">학술대회</a>
-      <a href="#contest" data-scene="5">대회</a>
+      <a href="#education" data-scene="1">교육이력</a>
+      <a href="#projects" data-scene="2">프로젝트</a>
+      <a href="#awards" data-scene="4">수상</a>
+      <a href="#paper" data-scene="5">학술대회</a>
+      <a href="#contest" data-scene="6">대회</a>
     </nav>
   </header>
   <div class="slides" aria-live="polite" aria-atomic="true">
@@ -311,7 +414,27 @@
       <div class="eyebrow">AI &amp; SECURITY</div>
       <h1 class="name"><span>유서준</span></h1>
       <p>연구 과제의 중복을 찾고 외부 AI에 보내는 민감한 정보를 보호하는 도구를 만듭니다.</p>
-      <p class="affiliation">Knights Frontier 3기 <em>/</em> K-Shield Jr.</p>
+      <a class="blog-link" href="https://kiukmaster.com/" target="_blank" rel="noopener noreferrer"
+         aria-label="블로그 가기 (새 탭에서 열림)" title="kiukmaster.com (새 탭에서 열림)">
+        블로그 가기
+        <span aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M5 19 19 5M6 5h13v13"/>
+          </svg>
+        </span>
+      </a>
+    </article>
+    <article aria-hidden="true">
+      <div class="eyebrow">EDUCATION</div>
+      <h2 class="education">교육이력</h2>
+      <dl class="learning">
+        <dt>Knights Frontier 3기</dt>
+        <dd>HSPACE 보안 세미나와 팀 프로젝트</dd>
+        <dt>K-Shield Jr.</dt>
+        <dd>한국인터넷진흥원 정보보호 실무 교육</dd>
+        <dt>2026 FSL 동아리 지원 사업</dt>
+        <dd>대구대학교 대표</dd>
+      </dl>
     </article>
     <article aria-hidden="true">
       <div class="eyebrow">PROJECT <em>/</em> 01</div>
@@ -358,12 +481,13 @@
     <div class="track" role="group" aria-label="장면 이동">
       <span class="current">01</span>
       <button type="button" data-scene="0" aria-label="소개"></button>
-      <button type="button" data-scene="1" aria-label="R&amp;D MetaScope"></button>
-      <button type="button" data-scene="2" aria-label="N2SF Security Engine"></button>
-      <button type="button" data-scene="3" aria-label="수상 기록"></button>
-      <button type="button" data-scene="4" aria-label="학술대회"></button>
-      <button type="button" data-scene="5" aria-label="대회"></button>
-      <span>06</span>
+      <button type="button" data-scene="1" aria-label="교육이력"></button>
+      <button type="button" data-scene="2" aria-label="R&amp;D MetaScope"></button>
+      <button type="button" data-scene="3" aria-label="N2SF Security Engine"></button>
+      <button type="button" data-scene="4" aria-label="수상 기록"></button>
+      <button type="button" data-scene="5" aria-label="학술대회"></button>
+      <button type="button" data-scene="6" aria-label="대회"></button>
+      <span>07</span>
     </div>
   </footer>
 </main>
@@ -371,8 +495,22 @@
   <div class="kicker">AI &amp; SECURITY</div>
   <h2 id="record-title">유서준</h2>
   <section id="now">
-    <h3>진행 중</h3>
-    <div><p>Knights Frontier 3기 / K-Shield Jr.</p><p>연구 과제의 중복을 찾고 외부 AI에 보내는 민감한 정보를 보호하는 도구를 만듭니다.</p></div>
+    <h3>소개</h3>
+    <div>
+      <p>연구 과제의 중복을 찾고 외부 AI에 보내는 민감한 정보를 보호하는 도구를 만듭니다.</p>
+      <a href="https://kiukmaster.com/" target="_blank" rel="noopener noreferrer">블로그 가기 (kiukmaster.com)</a>
+    </div>
+  </section>
+  <section id="education">
+    <h3>교육이력</h3>
+    <div>
+      <h4>Knights Frontier 3기</h4>
+      <p>HSPACE 보안 세미나와 팀 프로젝트</p>
+      <h4>K-Shield Jr.</h4>
+      <p>한국인터넷진흥원 정보보호 실무 교육</p>
+      <h4>2026 FSL 동아리 지원 사업</h4>
+      <p>대구대학교 대표</p>
+    </div>
   </section>
   <section id="projects">
     <h3>프로젝트</h3>
@@ -436,8 +574,10 @@
     ctx.fillRect(x - radius, y - radius, radius * 2, radius * 2);
   }
 
+  const ids = ["now", "education", "projects", "security", "awards", "paper", "contest"];
   const plasma = [
     ["#3542ff", "#58dfff", "#a86dff", "#ff87dd"],
+    ["#029f95", "#76ffe3", "#67c5b1", "#ffe0a2"],
     ["#1655ff", "#29f9ff", "#65a2ff", "#57fff0"],
     ["#4b29da", "#67fff3", "#925dff", "#f187ff"],
     ["#ea4825", "#ff9e4a", "#ffc771", "#fff4c1"],
@@ -605,6 +745,75 @@
       ctx.lineTo(sx + r * .59, sy - r * .32);
       ctx.stroke();
       glint(ctx, sx, sy, r * .18, "#c1deff", ctx.globalAlpha);
+    }
+  }
+
+  function drawBook(ctx, w, h, horizon, r, t, alpha) {
+    const narrow = clamp((1.38 - w / h) * 1.6);
+    const span = Math.min(w * .48, r * 2.55);
+    const lift = Math.min(r * 1.12, span * .67);
+    ctx.translate(w * .5, horizon - 3);
+    for (const side of [-1, 1]) {
+      ctx.save();
+      ctx.scale(side, 1);
+      const tint = side < 0 ? "#6bffef" : "#ffdc95";
+      const edge = ctx.createLinearGradient(0, 0, span, 0);
+      edge.addColorStop(0, tint + "08");
+      edge.addColorStop(.42 + .18 * narrow, tint + "25");
+      edge.addColorStop(.79, tint);
+      edge.addColorStop(1, tint + "92");
+      ctx.strokeStyle = edge;
+      ctx.fillStyle = edge;
+      ctx.lineJoin = "round";
+      // Each page curves up from the spine, with a shorter far edge in perspective.
+      for (let i = 0; i <= 14; i++) {
+        const f = i / 14;
+        const spread = f * f * (.9 + .1 * Math.sin(t * .86 + side + f));
+        const x = span * (1 - .13 * spread);
+        const y = lift * (.03 + .34 * spread);
+        const back = y + lift * (.48 + .22 * spread);
+        const bend = lift * (.14 + .6 * spread);
+        ctx.beginPath();
+        ctx.moveTo(0, 0);
+        ctx.bezierCurveTo(x * .34, -bend, x * .64, -y + lift * .15, x, -y);
+        ctx.lineTo(x * .86, -back);
+        ctx.bezierCurveTo(x * .58, -back + lift * .15, x * .32, -bend - lift * .46, 0, -lift * .32);
+        ctx.closePath();
+        ctx.globalAlpha = alpha * (i === 14 ? .105 : .012);
+        ctx.fill();
+        ctx.lineWidth = i === 14 || !i ? 1.65 : .77;
+        ctx.globalAlpha = alpha * (i === 14 || !i ? .95 : .27 + f * .14);
+        ctx.stroke();
+        if (i % 7 === 0) glint(ctx, x * .86, -back, r * .24, tint, alpha * (.38 + f * .5));
+        if (i !== 14) continue;
+        for (let j = 0; j < 12; j++) {
+          const v = (j + 1) / 14;
+          const length = x * (1 - .14 * v);
+          const top = -mix(y, back, v);
+          ctx.beginPath();
+          ctx.moveTo(0, -lift * .32 * v);
+          ctx.bezierCurveTo(length * .34, -bend - lift * .46 * v, length * .64, top + lift * .15, length * .94, top + lift * .026);
+          ctx.globalAlpha = alpha * .46;
+          ctx.lineWidth = .8;
+          ctx.setLineDash([length * .064, 4, length * .11, 4, length * .04, 5]);
+          ctx.lineDashOffset = j * 29;
+          ctx.stroke();
+        }
+        ctx.setLineDash([]);
+      }
+      bloom(ctx, span * .75, -lift * .63, lift * .67, tint, alpha * .18);
+      for (let i = 0; i < 48; i++) {
+        const star = dust[i + (side < 0 ? 0 : 48)];
+        const u = (star.depth + t * (.046 + star.power * .07)) % 1;
+        const x = span * (.62 + .28 * star.radius) + Math.cos(i + u * 4) * r * .08;
+        const y = -lift * (.44 + .49 * star.radius) - r * u * .84;
+        const fade = Math.sin(u * Math.PI) * alpha;
+        if (i % 12 === 0) glint(ctx, x, y, r * .096, tint, fade * .86);
+        ctx.fillStyle = tint;
+        ctx.globalAlpha = fade * .8;
+        ctx.fillRect(x, y, 1 + star.power, 1 + star.power);
+      }
+      ctx.restore();
     }
   }
 
@@ -1090,7 +1299,7 @@
   }
 
   function rim(index, angle) {
-    if (index === 2) {
+    if (ids[index] === "security") {
       const sector = tau / 6;
       return .955 / Math.cos(angle - Math.round(angle / sector) * sector);
     }
@@ -1126,7 +1335,7 @@
       for (const p of circle) {
         const a = p.angle;
         const strand = s * tau;
-        const twist = index === 1 ? .16 * Math.cos(a + .32) * Math.sin(strand) : 0;
+        const twist = ids[index] === "projects" ? .16 * Math.cos(a + .32) * Math.sin(strand) : 0;
         const drift = .057 * Math.sin(3 * a + strand) + .045 * Math.sin(5 * a - 1.5 * strand)
                     + .035 * Math.sin(2 * a + 2 * strand) + .017 * Math.cos(9 * a + strand);
         const edge = .018 * Math.sin(a * 2.0) + .046 * p.bend;
@@ -1464,6 +1673,7 @@
 
   const skies = [
     ["#020316", "#080c2e", "#374998", .82],
+    ["#010f19", "#02212c", "#10534b", .25],
     ["#030719", "#03163b", "#176986", .24],
     ["#050823", "#0a1032", "#211757", .29],
     ["#090616", "#160a14", "#8f320e", .042],
@@ -1512,16 +1722,17 @@
     ctx.translate(centerX, centerY);
     drawPassage(ctx, width, height, radius, camera, speed, index, view);
     ctx.restore();
-    const world = transit < .5 ? index : next;
+    const world = ids[transit < .5 ? index : next];
     const exposure = opening * (1 - speed);
     if (exposure > .001) {
       ctx.save();
-      if (world === 0) drawOrbit(ctx, width, height, radius, view.time, exposure);
-      if (world === 1) drawResearch(ctx, width, height, horizon, view.time, exposure);
-      if (world === 2) drawFilter(ctx, width, height, view.time, exposure);
-      if (world === 3) drawEclipse(ctx, centerX, centerY, radius, view.time, exposure);
-      if (world === 4) drawConstellation(ctx, width, height, radius, view.time, exposure);
-      if (world === 5) drawArena(ctx, width, height, horizon, radius, view.time, exposure);
+      if (world === "now") drawOrbit(ctx, width, height, radius, view.time, exposure);
+      if (world === "education") drawBook(ctx, width, height, horizon, radius, view.time, exposure);
+      if (world === "projects") drawResearch(ctx, width, height, horizon, view.time, exposure);
+      if (world === "security") drawFilter(ctx, width, height, view.time, exposure);
+      if (world === "awards") drawEclipse(ctx, centerX, centerY, radius, view.time, exposure);
+      if (world === "paper") drawConstellation(ctx, width, height, radius, view.time, exposure);
+      if (world === "contest") drawArena(ctx, width, height, horizon, radius, view.time, exposure);
       ctx.restore();
     }
     ctx.save();
@@ -1586,9 +1797,9 @@
       ctx.arc(x, y, size * .65, 0, tau);
       ctx.fill();
     }
-    if (world === 3 && exposure > .001) {
+    if (world === "awards" && exposure > .001) {
       ctx.globalCompositeOperation = "lighter";
-      const arrival = smooth(clamp(1 - 2 * Math.abs(position - 3)));
+      const arrival = smooth(clamp(1 - 2 * Math.abs(position - ids.indexOf("awards"))));
       drawHonors(ctx, centerX, centerY, radius, view.time, arrival * exposure);
       for (let i = 0; i < 450; i++) {
         const seed = dust[i];
@@ -1688,9 +1899,9 @@
     const ctx = canvas.getContext("2d", {alpha: false});
     if (!ctx || !window.ResizeObserver || !window.IntersectionObserver) return;
     const slides = [...stage.querySelectorAll("article")];
+    const blog = stage.querySelector(".blog-link");
     const progress = stage.querySelector(".current");
     const nav = [...stage.querySelectorAll("[data-scene]")];
-    const ids = ["now", "projects", "security", "awards", "paper", "contest"];
     const linkedScene = () => Math.max(0, ids.indexOf(location.hash.slice(1)));
     const view = { px: 0, py: 0, focus: 0, time: 0 };
     const pointer = { x: 0, y: 0, active: false };
@@ -1707,12 +1918,13 @@
 
     function showStory() {
       const active = Math.max(0, Math.round(position));
+      blog.inert = position > .17;
       if (active !== selected) {
         selected = active;
         progress.textContent = String(active + 1).padStart(2, "0");
         nav.forEach(button => {
-          const isProject = button.closest("nav") && active === 2;
-          const current = Number(button.dataset.scene) === (isProject ? 1 : active);
+          const isProject = button.closest("nav") && ids[active] === "security";
+          const current = ids[button.dataset.scene] === (isProject ? "projects" : ids[active]);
           if (current) button.setAttribute("aria-current", "step");
           else button.removeAttribute("aria-current");
         });
@@ -1764,8 +1976,8 @@
       requestIdleCallback(() => {
         if (document.hidden || selected !== index || target !== index) return;
         gateImage(index + 1);
-        if (index === 0 && !skyline) skyline = buildCity(width, height);
-        if (index === 2 && !corona) corona = makeCorona();
+        if (ids[index + 1] === "projects" && !skyline) skyline = buildCity(width, height);
+        if (ids[index + 1] === "awards" && !corona) corona = makeCorona();
       });
     }
     function update(time) {
@@ -1829,6 +2041,12 @@
       wheelStart = null;
       go(value, true);
     }
+    blog.addEventListener("pointermove", event => {
+      if (reduced.matches || event.pointerType === "touch") return;
+      const box = blog.getBoundingClientRect();
+      blog.style.setProperty("--x", event.clientX - box.left + "px");
+      blog.style.setProperty("--y", event.clientY - box.top + "px");
+    });
     nav.forEach(button => button.addEventListener("click", event => {
       if (event.ctrlKey || event.metaKey || event.altKey || event.shiftKey) return;
       event.preventDefault();
